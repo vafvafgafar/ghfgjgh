@@ -20,16 +20,19 @@ jobs:
           gradle-version: 8.10.2
 
       - name: Unpack project
-        run: unzip -q industrialist-mc-1.21.1-v2.zip
+        run: unzip -q industrialist-v2.zip -d project
 
       - name: Build
-        working-directory: industrialist-mc-1.21.1-v2
-        run: gradle build --no-daemon
+        run: |
+          DIR=$(dirname "$(find project -name build.gradle -print -quit)")
+          echo "Building in $DIR"
+          cd "$DIR"
+          gradle build --no-daemon
 
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: industrialist-jar
           path: |
-            industrialist-mc-1.21.1/build/libs/*.jar
-            !industrialist-mc-1.21.1/build/libs/*-sources.jar
+            project/**/build/libs/*.jar
+            !project/**/build/libs/*-sources.jar
