@@ -20,10 +20,10 @@ jobs:
           gradle-version: 8.10.2
 
       - name: Unpack project
-        run: unzip -q industrialist-mc-1.21.1.zip
+        run: unzip -q industrialist-mc-1.21.1-v2.zip
 
       - name: Build
-        working-directory: industrialist-mc-1.21.1
+        working-directory: industrialist-mc-1.21.1-v2
         run: gradle build --no-daemon
 
       - name: Upload jar
